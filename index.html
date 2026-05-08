@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepUp English - Interactive Learning Platform</title>
+    <meta name="description" content="Plataforma interactiva para aprender gramática en inglés (Nivel A2/B1).">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="nav-brand">🚀 StepUp<span class="highlight">English</span></div>
+        <ul class="nav-links">
+            <li><button class="nav-btn active" data-target="home">Home / Inicio</button></li>
+            <li><button class="nav-btn" data-target="phrasal">Phrasal Verbs</button></li>
+            <li><button class="nav-btn" data-target="passive">Passive Voice</button></li>
+            <li><button class="nav-btn" data-target="modifiers">Modifiers</button></li>
+            <li><button class="nav-btn" data-target="conjugation">Conjugation</button></li>
+            <li><button class="nav-btn" data-target="modals">Modals</button></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- ==================== HOME ==================== -->
+        <section id="home" class="view-section active">
+            <div class="hero glass-panel">
+                <h1>Domina la Gramática <br><span class="text-gradient">Inglesa</span></h1>
+                <p>Una experiencia interactiva y visual para entender conceptos de nivel pre-intermedio de manera simple.</p>
+                <div class="hero-cards">
+                    <div class="card glass" onclick="app.navigate('phrasal')">
+                        <div class="card-icon">🔄</div>
+                        <h3>Phrasal Verbs</h3>
+                        <p>Descubre cómo cambiar el significado de un verbo.</p>
+                    </div>
+                    <div class="card glass" onclick="app.navigate('passive')">
+                        <div class="card-icon">🎭</div>
+                        <h3>Passive Voice</h3>
+                        <p>Cambia el enfoque de tus oraciones.</p>
+                    </div>
+                    <div class="card glass" onclick="app.navigate('modifiers')">
+                        <div class="card-icon">🎨</div>
+                        <h3>Modifiers</h3>
+                        <p>Añade detalle y color a tus expresiones.</p>
+                    </div>
+                    <div class="card glass" onclick="app.navigate('conjugation')">
+                        <div class="card-icon">⏳</div>
+                        <h3>Conjugation</h3>
+                        <p>Viaja por el tiempo verbal fácilmente.</p>
+                    </div>
+                    <div class="card glass" onclick="app.navigate('modals')">
+                        <div class="card-icon">🎯</div>
+                        <h3>Modals of Deduction</h3>
+                        <p>Expresa niveles de certeza y probabilidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PHRASAL VERBS ==================== -->
+        <section id="phrasal" class="view-section">
+            <!-- Definition -->
+            <div class="module-header">
+                <h2>Phrasal <span class="highlight">Verbs</span></h2>
+                <p class="definition-text">Los <strong>phrasal verbs</strong> son combinaciones de un verbo con una preposición o adverbio que crean un significado completamente nuevo. Por ejemplo, "look" significa mirar, pero "look up" significa buscar información. Son esenciales en el inglés cotidiano y dominarlos te permitirá sonar mucho más natural al hablar. Se dividen en separables e inseparables según si el objeto puede ir entre el verbo y la partícula.</p>
+            </div>
+
+            <!-- Videos -->
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=ZoQo3UY2FyU', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/ZoQo3UY2FyU/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=94cTW9xVGJ8', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/94cTW9xVGJ8/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Explanation -->
+            <div class="interactive-panel glass-panel">
+                <h3 class="section-subtitle">🔬 Explorador Interactivo</h3>
+                <div class="phrasal-builder">
+                    <div class="base-verb">GET</div>
+                    <div class="plus">+</div>
+                    <div class="particle-selector">
+                        <button class="particle-btn active" data-particle="up" data-meaning="Levantarse de la cama" data-example="I get up at 7 AM every day.">UP</button>
+                        <button class="particle-btn" data-particle="along" data-meaning="Tener una buena relación" data-example="I get along with my brother.">ALONG</button>
+                        <button class="particle-btn" data-particle="in" data-meaning="Entrar (a un auto)" data-example="Get in the car, it's raining!">IN</button>
+                        <button class="particle-btn" data-particle="over" data-meaning="Recuperarse de algo" data-example="She got over the flu quickly.">OVER</button>
+                    </div>
+                </div>
+                <div class="phrasal-result">
+                    <h3 id="phrasal-title">GET UP</h3>
+                    <p class="meaning" id="phrasal-meaning">Levantarse de la cama</p>
+                    <div class="example-box">
+                        <p id="phrasal-example">"I get up at 7 AM every day."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Gallery -->
+            <div class="skill-gallery glass-panel">
+                <div class="skill-tabs">
+                    <button class="skill-tab active" data-skill="reading" data-topic="phrasal">📖 Reading</button>
+                    <button class="skill-tab" data-skill="listening" data-topic="phrasal">🎧 Listening</button>
+                    <button class="skill-tab" data-skill="speaking" data-topic="phrasal">🎤 Speaking</button>
+                    <button class="skill-tab" data-skill="writing" data-topic="phrasal">✍️ Writing</button>
+                    <button class="skill-tab" data-skill="games" data-topic="phrasal">🎮 Games</button>
+                    <button class="skill-tab" data-skill="tests" data-topic="phrasal">📝 Tests</button>
+                </div>
+                <div class="skill-content" id="skill-phrasal"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PASSIVE VOICE ==================== -->
+        <section id="passive" class="view-section">
+            <div class="module-header">
+                <h2>Passive <span class="highlight">Voice</span></h2>
+                <p class="definition-text">La <strong>voz pasiva</strong> se usa cuando queremos enfocarnos en la acción o en quién la recibe, en lugar de quién la realiza. Se forma con el verbo "to be" conjugado en el tiempo correcto más el participio pasado del verbo principal. Por ejemplo, "The letter was written by María." Es muy común en noticias, reportes científicos y situaciones formales. Usamos la voz pasiva cuando el agente es desconocido, obvio o poco importante.</p>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=oFbkRx0DEV4', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/oFbkRx0DEV4/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=qvYqo6EvDSs', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/qvYqo6EvDSs/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-panel glass-panel">
+                <h3 class="section-subtitle">🔬 Transformador de Oraciones</h3>
+                <div class="sentence-transformer">
+                    <div class="active-sentence">
+                        <span class="subject tag-blue">The dog</span>
+                        <span class="verb tag-green">ate</span>
+                        <span class="object tag-purple">the pizza</span>
+                    </div>
+                    <button id="transform-btn" class="action-btn">Transformar a Pasiva <span class="arrow">↓</span></button>
+                    <div class="passive-sentence" id="passive-result"></div>
+                </div>
+                <div class="explanation-box">
+                    <strong>Regla:</strong> Objeto + Verb 'to be' (en el tiempo original) + Past Participle + (by + Sujeto)
+                </div>
+            </div>
+
+            <div class="skill-gallery glass-panel">
+                <div class="skill-tabs">
+                    <button class="skill-tab active" data-skill="reading" data-topic="passive">📖 Reading</button>
+                    <button class="skill-tab" data-skill="listening" data-topic="passive">🎧 Listening</button>
+                    <button class="skill-tab" data-skill="speaking" data-topic="passive">🎤 Speaking</button>
+                    <button class="skill-tab" data-skill="writing" data-topic="passive">✍️ Writing</button>
+                    <button class="skill-tab" data-skill="games" data-topic="passive">🎮 Games</button>
+                    <button class="skill-tab" data-skill="tests" data-topic="passive">📝 Tests</button>
+                </div>
+                <div class="skill-content" id="skill-passive"></div>
+            </div>
+        </section>
+
+        <!-- ==================== MODIFIERS ==================== -->
+        <section id="modifiers" class="view-section">
+            <div class="module-header">
+                <h2>Modifiers <span class="highlight">(Adjectives & Adverbs)</span></h2>
+                <p class="definition-text">Los <strong>modificadores</strong> son palabras que cambian, describen o limitan el significado de otras palabras en una oración. Los adjetivos modifican sustantivos ("a tall building"), mientras que los adverbios modifican verbos, adjetivos u otros adverbios ("she runs quickly"). También existen modificadores de grado como "very," "extremely" o "quite" que intensifican o suavizan el significado. Usarlos correctamente hace que tu inglés sea más preciso y expresivo.</p>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=BclpqH_4FaQ', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/BclpqH_4FaQ/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=OeRXyRIcY44', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/OeRXyRIcY44/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-panel glass-panel">
+                <h3 class="section-subtitle">🔬 Laboratorio de Modificadores</h3>
+                <div class="modifiers-controls">
+                    <label class="switch-container">
+                        <input type="checkbox" id="mod-adj">
+                        <span class="slider"></span>
+                        <span class="label-text">Añadir Adjetivo</span>
+                    </label>
+                    <label class="switch-container">
+                        <input type="checkbox" id="mod-adv">
+                        <span class="slider"></span>
+                        <span class="label-text">Añadir Adverbio</span>
+                    </label>
+                    <label class="switch-container">
+                        <input type="checkbox" id="mod-deg">
+                        <span class="slider"></span>
+                        <span class="label-text">Añadir Grado</span>
+                    </label>
+                </div>
+                <div class="sentence-display">
+                    <p id="mod-sentence" class="dynamic-sentence">
+                        The <span class="placeholder adj-ph">___</span> student studies <span class="placeholder adv-ph">___</span>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="skill-gallery glass-panel">
+                <div class="skill-tabs">
+                    <button class="skill-tab active" data-skill="reading" data-topic="modifiers">📖 Reading</button>
+                    <button class="skill-tab" data-skill="listening" data-topic="modifiers">🎧 Listening</button>
+                    <button class="skill-tab" data-skill="speaking" data-topic="modifiers">🎤 Speaking</button>
+                    <button class="skill-tab" data-skill="writing" data-topic="modifiers">✍️ Writing</button>
+                    <button class="skill-tab" data-skill="games" data-topic="modifiers">🎮 Games</button>
+                    <button class="skill-tab" data-skill="tests" data-topic="modifiers">📝 Tests</button>
+                </div>
+                <div class="skill-content" id="skill-modifiers"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CONJUGATION ==================== -->
+        <section id="conjugation" class="view-section">
+            <div class="module-header">
+                <h2>Verb <span class="highlight">Conjugation</span></h2>
+                <p class="definition-text">La <strong>conjugación verbal</strong> es el proceso de cambiar un verbo para indicar tiempo, persona y número. En inglés, los verbos se conjugan en diferentes tiempos: presente, pasado y futuro, y cada uno tiene formas simples, continuas y perfectas. Por ejemplo, "work" puede convertirse en "worked" (pasado simple), "am working" (presente continuo) o "will have worked" (futuro perfecto). Dominar la conjugación te permite expresar exactamente cuándo ocurren las acciones.</p>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=48dOiGQKWnk', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/48dOiGQKWnk/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=CoVv5uB5QAQ', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/CoVv5uB5QAQ/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-panel glass-panel">
+                <h3 class="section-subtitle">🔬 Línea de Tiempo Interactiva</h3>
+                <div class="timeline">
+                    <div class="time-node" data-tense="past">Past</div>
+                    <div class="time-node active" data-tense="present">Present</div>
+                    <div class="time-node" data-tense="future">Future</div>
+                </div>
+                <div class="aspect-selector">
+                    <button class="aspect-btn active" data-aspect="simple">Simple</button>
+                    <button class="aspect-btn" data-aspect="continuous">Continuous</button>
+                    <button class="aspect-btn" data-aspect="perfect">Perfect</button>
+                </div>
+                <div class="conjugation-result">
+                    <h3 id="conj-title">Present Simple</h3>
+                    <div class="example-box">
+                        <p id="conj-sentence">I <strong>work</strong> in an office.</p>
+                    </div>
+                    <p class="meaning" id="conj-use">Uso: Hábitos, rutinas y hechos generales.</p>
+                </div>
+            </div>
+
+            <div class="skill-gallery glass-panel">
+                <div class="skill-tabs">
+                    <button class="skill-tab active" data-skill="reading" data-topic="conjugation">📖 Reading</button>
+                    <button class="skill-tab" data-skill="listening" data-topic="conjugation">🎧 Listening</button>
+                    <button class="skill-tab" data-skill="speaking" data-topic="conjugation">🎤 Speaking</button>
+                    <button class="skill-tab" data-skill="writing" data-topic="conjugation">✍️ Writing</button>
+                    <button class="skill-tab" data-skill="games" data-topic="conjugation">🎮 Games</button>
+                    <button class="skill-tab" data-skill="tests" data-topic="conjugation">📝 Tests</button>
+                </div>
+                <div class="skill-content" id="skill-conjugation"></div>
+            </div>
+        </section>
+
+        <!-- ==================== MODALS ==================== -->
+        <section id="modals" class="view-section">
+            <div class="module-header">
+                <h2>Modals of <span class="highlight">Deduction</span></h2>
+                <p class="definition-text">Los <strong>modales de deducción</strong> (must, might, may, could, can't) se usan para expresar qué tan seguros estamos sobre algo basándonos en la evidencia disponible. "Must" indica alta certeza (casi 100%), "might/may/could" expresan posibilidad (alrededor del 50%), y "can't" indica que algo es imposible (0%). Por ejemplo, si ves a alguien bostezar mucho, puedes decir "He must be tired." Son fundamentales para hacer deducciones lógicas en conversaciones cotidianas.</p>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=j-e5rmB27yw', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/j-e5rmB27yw/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <div class="faux-player" onclick="window.open('https://www.youtube.com/watch?v=SArxfJRju30', 'ytpopup', 'width=400,height=650')">
+                        <img src="https://img.youtube.com/vi/SArxfJRju30/hqdefault.jpg">
+                        <div class="play-btn">▶</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-panel glass-panel">
+                <h3 class="section-subtitle">🔬 Medidor de Certeza</h3>
+                <div class="certainty-meter">
+                    <div class="meter-labels">
+                        <span>0% (Imposible)</span>
+                        <span>50% (Posible)</span>
+                        <span>100% (Seguro)</span>
+                    </div>
+                    <input type="range" id="certainty-slider" min="0" max="100" value="50" step="50">
+                </div>
+                <div class="modal-result">
+                    <div class="situation"><strong>Situación:</strong> Alguien toca la puerta.</div>
+                    <h3 id="modal-word" class="highlight-large">MIGHT</h3>
+                    <div class="example-box">
+                        <p id="modal-sentence">It <strong>might</strong> be David. (He sometimes visits today)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-gallery glass-panel">
+                <div class="skill-tabs">
+                    <button class="skill-tab active" data-skill="reading" data-topic="modals">📖 Reading</button>
+                    <button class="skill-tab" data-skill="listening" data-topic="modals">🎧 Listening</button>
+                    <button class="skill-tab" data-skill="speaking" data-topic="modals">🎤 Speaking</button>
+                    <button class="skill-tab" data-skill="writing" data-topic="modals">✍️ Writing</button>
+                    <button class="skill-tab" data-skill="games" data-topic="modals">🎮 Games</button>
+                    <button class="skill-tab" data-skill="tests" data-topic="modals">📝 Tests</button>
+                </div>
+                <div class="skill-content" id="skill-modals"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="content.js"></script>
+    <script src="renders.js"></script>
+    <script src="games.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Fallback garantizado para YouTube en archivos locales
+        document.addEventListener("DOMContentLoaded", () => {
+            const iframes = document.querySelectorAll('.video-wrapper iframe');
+            iframes.forEach(iframe => {
+                const src = iframe.getAttribute('src');
+                if (src && (src.includes('youtube') || src.includes('piped.video'))) {
+                    // Extraer ID del video
+                    const videoIdMatch = src.match(/embed\/([^?]+)/);
+                    if (videoIdMatch && videoIdMatch[1]) {
+                        const videoId = videoIdMatch[1];
+                        const fallbackLink = document.createElement('a');
+                        fallbackLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+                        fallbackLink.target = "_blank";
+                        fallbackLink.className = "youtube-fallback-btn";
+                        fallbackLink.innerHTML = "▶ Ver en YouTube";
+                        fallbackLink.style.display = "block";
+                        fallbackLink.style.textAlign = "center";
+                        fallbackLink.style.marginTop = "10px";
+                        fallbackLink.style.padding = "8px 15px";
+                        fallbackLink.style.background = "rgba(255, 255, 255, 0.1)";
+                        fallbackLink.style.border = "1px solid rgba(255, 255, 255, 0.2)";
+                        fallbackLink.style.borderRadius = "20px";
+                        fallbackLink.style.color = "white";
+                        fallbackLink.style.textDecoration = "none";
+                        fallbackLink.style.fontSize = "0.9rem";
+                        fallbackLink.style.transition = "all 0.3s ease";
+                        
+                        fallbackLink.onmouseover = () => { fallbackLink.style.background = "rgba(255, 255, 255, 0.2)"; };
+                        fallbackLink.onmouseout = () => { fallbackLink.style.background = "rgba(255, 255, 255, 0.1)"; };
+                        
+                        iframe.parentElement.appendChild(fallbackLink);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
